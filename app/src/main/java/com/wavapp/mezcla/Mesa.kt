@@ -1046,8 +1046,10 @@ object Mesa {
 
     /** ¿Hay algo moviéndose en pantalla (audio, entrada, un trabajo o medidores bajando)? */
     // Quitar la voz tarda mucho: su avance basta leerlo unas veces por segundo (ahorra batería).
+    // Escuchar el celular también va en cada cuadro: cada cuadro pide lo último que sonó.
     fun activa(): Boolean =
-        reproduciendo || (ocupada && !separacion.activa) || moviendo || entrada.abierta || presentacion.grabando
+        reproduciendo || (ocupada && !separacion.activa) || moviendo || entrada.abierta || presentacion.grabando ||
+            celular.escuchando
 
     /** Se llama en cada cuadro de pantalla: posición, medidores y análisis. */
     fun tick(ahoraMs: Long) {
